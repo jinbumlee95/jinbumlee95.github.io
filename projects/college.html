@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent-native 가상대학 · 이진범</title>
+  <meta name="description" content="Agent-native College: 규칙은 시스템이 맡고, 조율은 바깥 에이전트가 맡는 가상대학 학사 시스템">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>
+    // Apply a saved theme before first paint to avoid a flash
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="profile" href="../">
+        <span class="name">이진범</span>
+        <span class="handle">JB LEE</span>
+      </a>
+      <nav class="menu">
+        <a href="../about.html">
+          <span>About me</span>
+        </a>
+        <a href="https://velog.io/@jinbumlee95/posts" target="_blank" rel="noopener">
+          <span>velog</span><span class="ext" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/jinbumlee95" target="_blank" rel="noopener">
+          <span>GitHub</span><span class="ext" aria-hidden="true">↗</span>
+        </a>
+        <a href="../#projects" class="active">
+          <span>Projects</span>
+        </a>
+        <a href="../studies.html">
+          <span>Studies</span>
+        </a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-label="라이트/다크 모드 전환">
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label"></span>
+      </button>
+    </aside>
+
+    <main class="content about calm">
+      <div class="about-card">
+        <header class="about-intro">
+          <a class="back" href="../#projects">← Projects</a>
+          <p class="eyebrow">Agent-native 시스템 + MCP</p>
+          <h1>Agent-native 가상대학</h1>
+          <p class="detail-sub">Agent-native College · virtual-college-agent</p>
+          <p>수강신청, 졸업요건, 휴학 결재, 상담 예약, LMS까지 갖춘 가상의 대학 학사 시스템입니다. 사람은 웹 화면으로, AI 에이전트는 MCP와 REST로 같은 절차를 같은 규칙에 따라 처리합니다.</p>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>MCP</li><li>OAuth</li><li>State Machine</li><li>Benchmark</li></ul>
+        </header>
+
+        <!-- My view -->
+        <section class="about-block">
+          <h2>제가 보는 지점</h2>
+          <p class="lead">규칙은 시스템이 맡고, 조율은 바깥 에이전트가 맡는다.</p>
+          <div class="strengths">
+            <article class="strength">
+              <span class="num">01</span>
+              <h3>닫힌 서비스는 밀려납니다</h3>
+              <p>사람이 에이전트에게 일을 맡기는 환경이 커지고 있습니다. 화면으로만 열려 있는 서비스는 그 흐름에서 점점 밀려날 거라고 봅니다.</p>
+            </article>
+            <article class="strength">
+              <span class="num">02</span>
+              <h3>내장 AI는 중추가 될 수 없습니다</h3>
+              <p>서비스 안에 붙인 모델에게 학칙 판단을 맡길 수는 없습니다. 중추는 결정적인 규칙 엔진과 상태 머신이 맡고, 코어 안에는 LLM 호출이 없습니다.</p>
+            </article>
+            <article class="strength">
+              <span class="num">03</span>
+              <h3>절차를 여는 쪽이 남습니다</h3>
+              <p>"REST에 MCP만 붙였다"로는 부족합니다. 미리 보기, 다음에 할 수 있는 일, 사람의 승인처럼 에이전트가 실수 없이 일할 수 있는 절차를 함께 열어야 합니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Design -->
+        <section class="about-block">
+          <h2>설계</h2>
+          <div class="stack" aria-label="시스템 구조">
+            <div class="stack-row"><strong>외부 에이전트</strong><span>Claude, Codex, ChatGPT 등. LLM은 여기에만 있습니다.</span></div>
+            <div class="stack-link">MCP · REST, 위임 토큰</div>
+            <div class="stack-row"><strong>에이전트 인터페이스</strong><span>미리 보기(dry-run), 멱등 재시도, 다음 행동 안내</span></div>
+            <div class="stack-link"></div>
+            <div class="stack-row core"><strong>도메인 코어</strong><span>학칙 그래프 · 규칙 엔진 · 상태 머신. 전부 결정적입니다.</span></div>
+            <div class="stack-link"></div>
+            <div class="stack-row"><strong>데이터</strong><span>학적 · 수강 · 성적 · 상담 · 감사 로그 · 이벤트</span></div>
+          </div>
+          <ul class="principles">
+            <li><strong>규칙을 데이터로</strong>학칙과 졸업요건을 YAML 온톨로지로 적고 요건 그래프로 적재합니다. 에이전트는 추론하지 않고 그래프를 탐색합니다.</li>
+            <li><strong>미리 보기</strong>모든 변경 작업은 <code>dry_run</code>으로 결과와 위반 규칙을 먼저 돌려줍니다.</li>
+            <li><strong>상태 머신</strong>모든 응답에 현재 <code>state</code>와 <code>allowed_actions</code>가 담깁니다. 허용되지 않은 요청은 사유 코드와 <code>rule_id</code>로 거부됩니다.</li>
+            <li><strong>위임 권한</strong>토큰에 누구를 대신해 어느 범위까지 할 수 있는지 담습니다. 휴학 승인 같은 결정은 사람 본인만 할 수 있습니다.</li>
+            <li><strong>멱등성 + 감사</strong>같은 요청을 두 번 보내도 한 번만 반영되고, 모든 호출이 행위자와 함께 기록됩니다.</li>
+            <li><strong>이벤트 구독</strong>성적 공시, 대기 순번 변동 같은 변화를 SSE나 webhook으로 받습니다. 계속 조회할 필요가 없습니다.</li>
+          </ul>
+        </section>
+
+        <!-- Analysis -->
+        <section class="about-block">
+          <h2>분석 · 화면으로 일하는 에이전트와 비교</h2>
+          <p>같은 서버, 같은 시드, 같은 요청 문장으로 에이전트에게 실제 업무 15가지를 맡겼습니다. 한쪽은 MCP·API로, 다른 쪽은 브라우저로 사람용 화면을 조작했습니다. 시나리오마다 3회, 방식별 45회입니다.</p>
+          <div class="score-row">
+            <div class="score"><span class="score-value">97.8%</span><span class="score-label">API로 업무 완수 (44/45)</span></div>
+            <div class="score"><span class="score-value">80.0%</span><span class="score-label">브라우저로 업무 완수 (36/45)</span></div>
+          </div>
+          <div class="table-wrap">
+            <table class="cmp">
+              <thead><tr><th>시나리오</th><th>API</th><th>브라우저</th></tr></thead>
+              <tbody>
+                <tr><td>다음 학기 휴학 신청</td><td>3/3</td><td>0/3</td></tr>
+                <tr><td>가장 빠른 진로 상담 예약</td><td>3/3</td><td>1/3</td></tr>
+                <tr><td>지도학생 중 졸업 위험군 정리</td><td>3/3</td><td>0/3</td></tr>
+                <tr><td>상담 예정 학생의 이력 정리</td><td>3/3</td><td>2/3</td></tr>
+                <tr><td>나머지 11개 시나리오</td><td>32/33</td><td>33/33</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">2026-11 벤치마크(G42). 같은 모델을 격리된 컨테이너에서 실행했고, 업무 check를 모두 통과한 세션만 완수로 셉니다.</p>
+
+          <p class="sub-label">결과에서 본 것</p>
+          <div class="findings">
+            <article>
+              <h3>숫자보다 큰 차이는 "보장"에 있었습니다</h3>
+              <p>브라우저 쪽은 미리 보기 후 재시도, 행위자 기록 check를 모든 해당 시나리오에서 0/3으로 통과하지 못했습니다. 화면에는 dry-run도 멱등 키도 없기 때문입니다. 결과가 맞아도 <strong>안전하게 맞았는지</strong>는 보장할 수 없습니다.</p>
+            </article>
+            <article>
+              <h3>틀린 곳은 "다음 단계"였습니다</h3>
+              <p>휴학 신청 자체는 됐지만, 브라우저 에이전트는 지금 누구의 승인을 기다리는지 잘못 전했습니다. API는 <code>allowed_actions</code>로 답을 주는데, 화면에서는 추측해야 했습니다. 안내 화면을 따로 붙여 다시 재 봐도 0/3이었습니다.</p>
+            </article>
+            <article>
+              <h3>여러 화면을 모아야 하면 무너집니다</h3>
+              <p>졸업 위험군 정리는 학생 여러 명의 요건을 모아야 합니다. 브라우저 쪽은 세 번 모두 같은 학생 셋을 빠뜨렸습니다. 다른 업무에서도 브라우저 쪽은 같은 일을 하는 데 학사 호출이 1.4~3.5배 많았습니다.</p>
+            </article>
+          </div>
+          <p class="sub-label">결론</p>
+          <p class="note-line">그래서 결론은 "화면이 나쁘다"가 아니라, <strong>에이전트에게는 화면과 다른 계약이 필요하다</strong>는 것입니다. 상태와 다음 행동을 데이터로 돌려준 API 쪽은 브라우저가 실패한 지점에서 넘어지지 않았습니다.</p>
+        </section>
+
+        <!-- How it was built -->
+        <section class="about-block">
+          <h2>만든 방식</h2>
+          <ul class="kv">
+            <li><span>역할 분담</span>GPT가 구현하고, Claude가 PR 리뷰를 하고, 저는 방향을 정하고 머지합니다.</li>
+            <li><span>결정 기록</span>설계 결정마다 ADR을 남겼습니다. 상담 내용은 API로 내보내지 않는다는 결정(ADR-010)처럼, 하지 않을 일도 기록합니다.</li>
+            <li><span>규모</span>작업 171개를 REST와 MCP에서 같은 모양으로 제공합니다. 학생 200명, 전공 3개 분량의 가상 데이터를 씁니다.</li>
+            <li><span>검증</span>판정기가 없는 check는 통과가 아니라 실패로 셉니다. 벤치마크는 에이전트가 저장소와 DB에 직접 닿지 못하는 컨테이너에서 돌립니다.</li>
+          </ul>
+        </section>
+
+        <!-- MCP guide -->
+        <section class="about-block">
+          <h2>MCP 연결 안내</h2>
+          <p>서버는 <code>https://college.jblee.app/mcp</code>(Streamable HTTP)입니다. 로그인은 OAuth로 하고, 한 번 로그인하면 30일 동안 연결됩니다. 설치는 에이전트에게 맡길 수 있습니다.</p>
+          <pre class="code"><code>https://github.com/jinbumlee95/virtual-college-agent README의
+"에이전트 설치 절차"대로 MCP 서버 등록과 스킬 설치를 해줘.</code></pre>
+
+          <ol class="guide">
+            <li>
+              <h3>Claude Code</h3>
+              <p>플러그인이 MCP 서버와 <code>college</code> 스킬을 함께 설치합니다.</p>
+              <pre class="code"><code>claude plugin marketplace add jinbumlee95/virtual-college-agent
+claude plugin install virtual-college-agent@virtual-college-agent</code></pre>
+              <p>새 터미널에서 <code>claude</code>를 실행하고 <code>/mcp</code> → <code>plugin:virtual-college-agent:virtual-college</code> → Authenticate를 눌러 브라우저에서 로그인합니다.</p>
+            </li>
+            <li>
+              <h3>Cursor 등 그 밖의 에이전트</h3>
+              <pre class="code"><code>npx skills add jinbumlee95/virtual-college-agent --skill college</code></pre>
+              <p>MCP 설정에 원격 HTTP 서버를 추가한 뒤, 그 에이전트의 MCP 인증 화면에서 로그인합니다.</p>
+              <pre class="code"><code>{ "mcpServers": { "virtual-college": { "url": "https://college.jblee.app/mcp" } } }</code></pre>
+            </li>
+            <li>
+              <h3>ChatGPT 같은 커넥터 앱</h3>
+              <p><code>https://college.jblee.app/mcp</code>를 커넥터로 등록하고 로그인합니다.</p>
+            </li>
+            <li>
+              <h3>연결 확인</h3>
+              <p>에이전트에게 <code>calendar_now</code> 도구를 호출하게 해 <code>ok=true</code>가 나오면 끝입니다.</p>
+            </li>
+          </ol>
+          <a class="link" href="https://github.com/jinbumlee95/virtual-college-agent" target="_blank" rel="noopener">virtual-college-agent GitHub →</a>
+        </section>
+
+        <aside class="contact-note">
+          <p><strong>써 보고 싶다면</strong> 로그인에는 초대 코드가 필요합니다. <a href="https://github.com/jinbumlee95/virtual-college-agent/issues" target="_blank" rel="noopener">GitHub 이슈</a>나 <a href="mailto:js.jinbum.lee@gmail.com">메일</a>로 문의해 주세요.</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/theme.js"></script>
+</body>
+</html>
