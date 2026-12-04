@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOR AGENTS · 이진범</title>
+  <meta name="description" content="AI 에이전트가 읽기 좋은 YAML 온톨로지 형식의 이진범 포트폴리오">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nanum+Gothic+Coding&display=swap">
+  <link rel="alternate" type="application/yaml" href="profile.yaml" title="Portfolio (YAML)">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // Apply a saved theme before first paint to avoid a flash
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" data-active="agents"></aside>
+    <script src="assets/sidebar.js"></script>
+
+    <main class="content typewriter">
+      <article class="tw-sheet">
+        <header class="tw-head">
+          <h1>Have your AI read this.</h1>
+          <p class="tw-meta">format=yaml; charset=utf-8 · raw: <a href="profile.yaml">/profile.yaml</a></p>
+        </header>
+        <pre class="tw-yaml" id="profile-yaml">불러오는 중… 직접 읽으려면 /profile.yaml 을 여세요.</pre>
+      </article>
+    </main>
+  </div>
+  <script>
+    // The YAML lives only in /profile.yaml; this page shows the same file
+    fetch('profile.yaml')
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((text) => { document.getElementById('profile-yaml').textContent = text; })
+      .catch(() => {});
+  </script>
+  <script src="assets/theme.js"></script>
+</body>
+</html>

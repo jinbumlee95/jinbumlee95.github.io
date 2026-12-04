@@ -1,0 +1,171 @@
+# profile.yaml · https://jblee.app/profile.yaml
+schema: jblee.app/portfolio-ontology
+version: 1
+updated: 2026-12-04
+language: [ko, en]
+
+# ── 클래스 ─────────────────────────────────────
+classes:
+  Person:       사람
+  Organization: 회사 · 기관
+  Role:         재직 기간의 역할
+  Project:      직접 만든 프로젝트
+  Study:        학습 노트 · 리서치
+  Skill:        기술 · 도구
+  Credential:   자격
+  Principle:    일하는 방식
+
+# ── 관계 ───────────────────────────────────────
+relations:
+  worked_at:    Person    -> Organization
+  holds:        Person    -> Credential
+  built:        Person    -> Project
+  wrote:        Person    -> Study
+  uses:         Project   -> Skill
+  knows:        Person    -> Skill
+  follows:      Person    -> Principle
+  related_to:   Project   -> Study
+
+# ── 인스턴스 ───────────────────────────────────
+person:
+  id: person:jblee
+  name: { ko: 이진범, en: JB LEE }
+  headline: 미래를 바라보는 도전자
+  summary: >
+    Java Spring으로 5년간 운영 중인 웹 서비스를 만들고 고쳐 온 개발자.
+    문제를 정확히 정의하고, 검증 가능한 결과로 만드는 일을 좋아한다.
+    웹 개발 경험을 발판 삼아 AI와 함께 일하는 다음 시대를 준비한다.
+  background: 물리학 전공
+  languages: [한국어, 일본어, 영어]
+  contact:
+    email:  js.jinbum.lee@gmail.com
+    github: https://github.com/jinbumlee95
+    velog:  https://velog.io/@jinbumlee95/posts
+    site:   https://jblee.app
+  follows: [principle:hypothesis, principle:bridge, principle:ai-as-means]
+  knows:   [skill:java, skill:spring, skill:sql, skill:python, skill:rag,
+            skill:javascript, skill:html-css, skill:git]
+
+principles:
+  - id: principle:hypothesis
+    name: 가설을 세우고 검증한다
+    note: 원인을 짐작하기보다 가설을 세우고 직접 확인한다.
+  - id: principle:bridge
+    name: 서로 다른 사람 사이를 잇는다
+    note: 클라이언트와 기획자 사이의 요청을 구현 가능한 형태로 바꾼다.
+  - id: principle:ai-as-means
+    name: AI는 목적이 아니라 수단이다
+    note: 이 지점에 AI가 꼭 필요한지 먼저 따지고, 검증할 수 없는 판단은 덜어 낸다.
+
+experience:
+  - id: role:innist-dev
+    type: Role
+    worked_at: org:innistsoft
+    title: 개발팀 대리 / 웹개발자
+    period: { start: 2021-04, end: 2026-07 }
+    work: 대학 역량관리 시스템 개발 및 유지보수
+    uses: [skill:java, skill:spring, skill:sql]
+
+organizations:
+  - id: org:innistsoft
+    name: (주)이니스트소프트
+
+credentials:
+  - { id: cred:engineer-ip, name: 정보처리기사,      issuer: 한국산업인력공단,     date: 2022-06 }
+  - { id: cred:sqld,        name: SQL 개발자 (SQLD), issuer: 한국데이터산업진흥원, date: 2022-06 }
+
+projects:
+  - id: project:wimt
+    name: 약관 변경 추적 프로젝트
+    aka: [WhereIsMyTerms, TOS-Korea]
+    domain: 데이터 인프라 + RAG
+    url: https://jblee.app/projects/wimt.html
+    problem: 약관은 자주 바뀌지만 무엇이 바뀌었는지 아무도 모른다.
+    parts:
+      - name: TOS-Korea
+        role: 데이터 인프라
+        note: 약관 파일 하나가 문서, 커밋 하나가 버전. 변경 이력을 Git으로 기록.
+      - name: WhereIsMyTerms
+        role: 서비스 · RAG
+        note: 약관이 언제, 어떻게, 누구에게 불리하게 바뀌었는지 근거를 달아 답한다.
+    design:
+      - 조항(제N조) 단위 청킹, 1,500자 초과 조항은 항 경계에서 분할
+      - 한국어 임베딩 + BM25 하이브리드 검색 (Chroma)
+      - 결정 모델 Jev가 분기 · 관련도 · 충분성을 판정, 확률을 LangGraph 분기 조건으로 사용
+      - 근거가 부족하면 재검색(최대 2회), 끝내 부족하면 답변 보류
+    results:
+      top1_recall: { before: 0.42, after: 0.62, note: OpenAI small -> 한국어 모델 }
+      top5_recall: 0.975
+      avg_latency_s: 5.4
+      eval_questions: 191
+    uses: [skill:python, skill:langgraph, skill:jev, skill:vector-db,
+           skill:bm25, skill:sql, skill:git]
+
+  - id: project:college
+    name: Agent-native 가상대학
+    aka: [Agent-native College, virtual-college-agent]
+    domain: Agent-native 시스템 + MCP
+    url: https://jblee.app/projects/college.html
+    repo: https://github.com/jinbumlee95/virtual-college-agent
+    mcp_endpoint: https://college.jblee.app/mcp
+    thesis: 규칙은 시스템이 맡고, 조율은 바깥 에이전트가 맡는다.
+    design:
+      - 도메인 코어는 학칙 그래프 · 규칙 엔진 · 상태 머신, 코어 안에 LLM 호출 없음
+      - 학칙과 졸업요건을 YAML 온톨로지로 적고 요건 그래프로 적재
+      - 모든 변경 작업에 dry_run, 모든 응답에 state와 allowed_actions
+      - 위임 토큰, 멱등 재시도, 감사 로그, SSE / webhook 이벤트
+    scale: { operations: 171, students: 200, majors: 3 }
+    benchmark:
+      date: 2026-11
+      tasks: 15
+      runs_per_mode: 45
+      completion: { api_mcp: 0.978, browser: 0.800 }
+      finding: 에이전트에게는 화면과 다른 계약(상태 + 다음 행동)이 필요하다.
+    workflow: GPT가 구현, Claude가 PR 리뷰, 본인이 방향을 정하고 머지. 결정마다 ADR.
+    access: 로그인에 초대 코드 필요 (GitHub 이슈나 메일로 문의)
+    uses: [skill:python, skill:fastapi, skill:postgresql, skill:mcp, skill:oauth]
+    related_to: [study:agent-ads]
+
+  - id: project:posterdle
+    name: POSTERDLE
+    domain: 멀티모달 임베딩 + 게임
+    url: https://jblee.app/projects/posterdle.html
+    play: https://posterdle.jblee.app
+    pitch: 영화 포스터 맞히기 게임. 10번의 단서, 한 번의 선택.
+    design:
+      - 포스터 이미지와 사용자 단서를 같은 임베딩 공간에 놓고 순위로 채점
+      - 정답 후보 1,327편 (KOBIS 박스오피스 + TMDB 포스터)
+      - 포스터 속 글자를 EasyOCR + LaMa로 지운 벡터와 원본을 0.58 : 0.42로 혼합
+      - 점수 = 100 × (1 − ln N / ln 풀 크기)
+      - VLM이 미리 쓴 묘사 힌트, 진행 상태는 서명된 쿠키
+    results:
+      title_leak: { original: 0.787, text_removed: 0.17 }
+      score_latency_ms: 85
+    infra: 맥미니 + Cloudflare Tunnel
+    uses: [skill:python, skill:embeddinggemma, skill:fastapi, skill:vite, skill:vlm]
+
+studies:
+  - id: study:agent-ads
+    name: agent 사회에서 광고산업은?
+    kind: 리서치 · 에이전트 행동 실험
+    url: https://jblee.app/notes/agent-ads.html
+    question: 쇼핑 에이전트는 결제 뒤에 붙은 광고를 사람에게 전하는가?
+    scale: { models: 7, runs: 690 }
+  - id: study:pg-llm
+    name: PG로 LLM 만들기
+    kind: 학습 노트 6편 · 인터랙티브 그림
+    url: https://jblee.app/notes/pg-llm-1.html
+    note: PostgreSQL 함수만으로 다음 단어를 맞히는 모델을 밑바닥부터.
+    topics: [attention, induction-head, backprop, ablation, bpe, layernorm]
+  - id: study:csat-math
+    name: 수능 수학 시각화
+    kind: 수학 학습 자료 · 단계별 시각화
+    url: https://jblee.app/notes/math/
+    note: 2017~2026학년도 미적분 · 기하 · 확률과 통계 329문항의 움직이는 풀이.
+
+skills:
+  language:  [java, python, sql, javascript, html-css]
+  framework: [spring, fastapi, langgraph, vite]
+  data:      [postgresql, vector-db, bm25]
+  ai:        [rag, jev, embeddinggemma, vlm, mcp]
+  tooling:   [git, oauth]

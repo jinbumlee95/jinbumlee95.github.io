@@ -99,6 +99,7 @@ a:hover { text-decoration: underline; }
 .menu a:nth-child(3) { animation-delay: 0.3s; }
 .menu a:nth-child(4) { animation-delay: 0.4s; }
 .menu a:nth-child(5) { animation-delay: 0.5s; }
+.menu a:nth-child(6) { animation-delay: 0.6s; }
 .menu a:hover, .menu a.active { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
 .ext { color: var(--muted); font-size: 0.85rem; transition: transform 0.2s ease; }
 .menu a:hover .ext { transform: translate(2px, -2px); }
@@ -890,10 +891,10 @@ h3 { font-size: 1.2rem; margin: 0 0 8px; }
   .profile { padding: 0; }
   .name { font-size: 1.1rem; }
   .handle { display: none; }
-  /* Name + theme button on the first row, the five links on a full-width second row */
+  /* Name + theme button on the first row, the six links on a full-width second row */
   .sidebar { flex-wrap: wrap; gap: 6px 8px; padding-bottom: 6px; }
   .menu { order: 3; flex: 1 1 100%; flex-direction: row; justify-content: space-between; gap: 0; }
-  .menu a { padding: 6px 4px; font-size: 0.88rem; white-space: nowrap; }
+  .menu a { padding: 6px 3px; font-size: 0.82rem; white-space: nowrap; }
   .ext { display: none; }
   .theme-toggle { margin-top: 0; padding: 6px 8px; border: 0; }
   .theme-label { display: none; }
