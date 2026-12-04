@@ -23,7 +23,7 @@
     // On the home page, Projects is a section on the same page
     { key: 'projects', label: 'Projects', href: active === 'home' ? '#projects' : url('#projects') },
     { key: 'studies',  label: 'Studies',  href: url('studies.html') },
-    { key: 'agents',   label: 'FOR AGENTS', href: url('agents.html') },
+    { key: 'agents',   label: 'FOR AGENTS', href: url('agents.html'), caps: true },
   ];
 
   const links = items.map((it) => {
@@ -33,7 +33,7 @@
       it.key === active ? 'class="active" aria-current="page"' : '',
     ].filter(Boolean).join(' ');
     const ext = it.ext ? '<span class="ext" aria-hidden="true">↗</span>' : '';
-    return `<a ${attrs}><span>${it.label}</span>${ext}</a>`;
+    return `<a ${attrs}><span${it.caps ? ' class="caps"' : ''}>${it.label}</span>${ext}</a>`;
   }).join('');
 
   aside.innerHTML = `
